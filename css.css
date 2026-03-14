@@ -16,6 +16,24 @@ Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this t
 body{
     overflow-x: hidden;
 }
+ul li{
+    position:relative;
+}
+ul li ul{
+    display: none; 
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgb(242, 181, 11);
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    min-width: 160px;
+    z-index: 1000;
+}
+ul li:hover ul {
+    display: block;
+}
 ul {
   list-style-type: none;
   background-color:rgb(242, 181, 11) ;

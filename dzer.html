@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html>
+    <head>
+    <meta charset="UTF-8">
+</head>
 <body>
 <script>
 function maksa(){
 	let dz = document.getElementsByName('drink');
     for(i = 0; i < dz.length; i++) {
        if(dz[i].checked)
-      	document.getElementById("poga").value=dz[i].value;
+      	document.getElementById("summa").innerHTML=dz[i].value + "euro";
 	}
- }   
+}   
 </script>
 <p>Izvēlies dzērienu:</p>
 <form>
@@ -19,7 +22,8 @@ function maksa(){
   <input type="radio" id="kakao" name="drink" value="3.20">
   <label for="kakao">kakao</label><br><br>
   <input type="button" id="poga" value="jāmaksā" onclick="maksa()">
+  <span id="summa"></span>
 </form> 
 </body>
-</html>
+</html> 
 
