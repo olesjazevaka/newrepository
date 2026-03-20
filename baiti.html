@@ -10,6 +10,65 @@ Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
-        <div>TODO write content</div>
-    </body>
+        <form id="downloadForm">
+  <p>
+    Aprēķināt cik daudz informācijas var lejupielādēt
+    <input type="number" id="seconds" name="seconds" min="0" required style="width: 100px;">
+    sekundēs, ja interneta ātrums ir 25 Mbps.
+  </p>
+  <br><br>
+  <button type="submit">Aprēķināt</button>
+  <p>Atbilde</p>
+
+  <input type="text" id="result" readonly style="width: 150px;">
+
+  <label>
+    <input type="radio" name="unit" value="KiB" checked> KiB
+  </label>
+  <label>
+    <input type="radio" name="unit" value="KB"> KB
+  </label>
+
+</form>
+
+<script>
+  const form = document.getElementById('downloadForm');
+  const secondsInput = document.getElementById('seconds');
+  const resultInput = document.getElementById('result');
+  const radioButtons = document.querySelectorAll('input[name="unit"]');
+  function calculate() {
+    const seconds = parseFloat(secondsInput.value);
+    if (isNaN(seconds) || seconds < 0) {
+      resultInput.value = '';
+      return;
+    }
+    const speedMbps = 25;
+    const totalBits = speedMbps * 1000000 * seconds;
+    const totalBytes = totalBits / 8;
+    const unit = document.querySelector('input[name="unit"]:checked').value;
+
+    let result;
+    if (unit === 'KiB') {
+      result = totalBytes / 1024;
+    } else {
+      result = totalBytes / 1000;
+    }
+
+    resultInput.value = result.toFixed(4);
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    calculate();
+  });
+
+  radioButtons.forEach(radio => {
+    radio.addEventListener('click', calculate);
+  });
+  secondsInput.addEventListener('focus', () => {
+    form.reset();
+    resultInput.value = '';
+     });
+</script>
+</body>
 </html>
